@@ -4,189 +4,119 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Merry Christmas Fetty ❤️</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }body {
-  min-height: 100vh;
-  background: radial-gradient(circle at top, #1a2a3a, #0b1320 60%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  color: #fff;
-}
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { min-height: 100vh; background: radial-gradient(circle at top, #1a2a3a, #0b1320 60%); display: flex; justify-content: center; align-items: center; overflow: hidden; color: #fff; }.container { position: relative; text-align: center; background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: 42px 32px 36px; border-radius: 28px; box-shadow: 0 30px 60px rgba(0,0,0,0.45); max-width: 440px; animation: fadeIn 1.8s ease; border: 1px solid rgba(255,255,255,0.25); }
 
-/* Snow */
-.snowflake {
-  position: fixed;
-  top: -10px;
-  color: #fff;
-  user-select: none;
-  pointer-events: none;
-  animation: fall linear infinite;
-  opacity: 0.9;
-}
-
-@keyframes fall {
-  to { transform: translateY(110vh); }
-}
-
-.container {
-  position: relative;
-  text-align: center;
-  background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  padding: 42px 32px 36px;
-  border-radius: 28px;
-  box-shadow: 0 30px 60px rgba(0,0,0,0.45);
-  max-width: 440px;
-  animation: fadeIn 1.8s ease;
-  border: 1px solid rgba(255,255,255,0.25);
-}
-
-.badge {
-  position: absolute;
-  top: -16px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(45deg, #ff416c, #ff4b2b);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.35);
-}
+.badge { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: linear-gradient(45deg, #ff416c, #ff4b2b); padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; box-shadow: 0 10px 20px rgba(0,0,0,0.35); }
 
 h1 { font-size: 2.3rem; margin-bottom: 8px; color: #ffeb3b; text-shadow: 0 6px 18px rgba(0,0,0,0.35); }
 h2 { font-size: 1.35rem; margin-bottom: 18px; color: #ffb6c1; }
 
 .typing { min-height: 64px; font-size: 1.05rem; line-height: 1.7; margin-bottom: 22px; }
-
-.heart {
-  font-size: 2.6rem;
-  margin: 6px 0 14px;
-  animation: pulse 1.5s infinite;
-  filter: drop-shadow(0 8px 18px rgba(255,0,64,0.5));
-}
+.heart { font-size: 2.6rem; margin: 6px 0 14px; animation: pulse 1.5s infinite; filter: drop-shadow(0 8px 18px rgba(255,0,64,0.5)); }
 
 .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-
-button {
-  padding: 12px 22px;
-  border: none;
-  border-radius: 30px;
-  background: linear-gradient(45deg, #ff416c, #ff4b2b);
-  color: white;
-  font-size: 0.95rem;
-  cursor: pointer;
-  box-shadow: 0 12px 24px rgba(0,0,0,0.35);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-button.secondary {
-  background: linear-gradient(45deg, #36d1dc, #5b86e5);
-}
-
-button:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 28px rgba(0,0,0,0.45); }
+button { padding: 12px 22px; border: none; border-radius: 30px; background: linear-gradient(45deg, #ff416c, #ff4b2b); color: white; font-size: 0.95rem; cursor: pointer; box-shadow: 0 12px 24px rgba(0,0,0,0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .hidden { display: none; margin-top: 18px; animation: fadeIn 1.2s ease; }
-
 .signature { margin-top: 10px; font-weight: 600; opacity: 0.95; }
 
 /* Floating hearts */
-.floating-heart {
-  position: absolute;
-  bottom: -40px;
-  font-size: 18px;
-  color: #ff3b6b;
-  animation: floatUp 6s linear infinite;
-  opacity: 0.85;
-  filter: drop-shadow(0 6px 12px rgba(255,0,64,0.45));
-}
+.floating-heart { position: absolute; bottom: -40px; font-size: 18px; color: #ff3b6b; animation: floatUp 6s linear infinite; opacity: 0.85; filter: drop-shadow(0 6px 12px rgba(255,0,64,0.45)); }
 
-@keyframes floatUp {
-  from { transform: translateY(0); opacity: 1; }
-  to { transform: translateY(-115vh); opacity: 0; }
-}
+/* Snowflakes */
+.snowflake { position: fixed; top: -10px; color: #fff; user-select: none; pointer-events: none; animation: fall linear infinite; opacity: 0.9; }
 
+/* Loader dots */
+.dot { width: 8px; height: 8px; background: #ff4b6e; border-radius: 50%; animation: blink 1.4s infinite both; }
+.dot:nth-child(2){ animation-delay: .2s; }
+.dot:nth-child(3){ animation-delay: .4s; }
+
+@keyframes blink { 0% { opacity: .2; } 20% { opacity: 1; } 100% { opacity: .2; } }
 @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes floatUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-115vh); opacity: 0; } }
+@keyframes fall { to { transform: translateY(110vh); } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 
-.music {
-  position: absolute;
-  top: 12px; right: 12px;
-  background: rgba(255,255,255,0.18);
-  border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 999px;
-  padding: 8px 10px;
-  cursor: pointer;
-  font-size: 0.85rem;
-}
-
-footer { margin-top: 14px; font-size: 0.75rem; opacity: 0.8; }
+.photo-wrapper { position: relative; margin-bottom: 14px; display: flex; justify-content: center; }
+.photo-wrapper .glow { position: absolute; width: 160px; height: 160px; background: radial-gradient(circle, rgba(255,80,120,0.6), transparent 70%); border-radius: 50%; filter: blur(12px); animation: pulse 2.5s infinite; }
 
   </style>
 </head>
 <body>  <div class="container">
-    <div class="badge">🎁 Christmas Surprise</div>
-    <div class="music" onclick="toggleMusic()">🔊 Music</div><div class="photo-wrapper">
+    <div class="badge">🎁 Christmas Surprise</div><div class="photo-wrapper">
   <div class="glow"></div>
-  <img src="Fetty.jpg" alt="Fetty" class="photo" style="width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,0.6);" />
+  <img src="Fetty.jpg" alt="Fetty" style="width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,0.6);" />
 </div>
 
 <h1>🎄 Merry Christmas 🎄</h1>
 <h2>My Love Fetty ❤️</h2>
 
 <div id="typing" class="typing"></div>
-
 <div class="heart">❤️❤️❤️</div>
 
 <div class="actions">
-  <button onclick="showMessage()">Open My Heart 💌</button>
-  <button class="secondary" onclick="share()">Share Love 🔗</button>
+  <button id="openBtn" disabled>⏳ Please Wait My Love</button>
+</div>
+
+<div id="countdown" style="margin-top:14px;font-size:0.95rem;opacity:0.9;"></div>
+<div id="loader" style="margin-top:14px;display:flex;justify-content:center;gap:6px;">
+  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
 </div>
 
 <div id="secret" class="hidden">
-  <p>
-    Fetty, may this Christmas wrap you in peace, light, and endless smiles.
-    You make my world warmer every single day.
-  </p>
-  <p>
-    As the year ends, I wish us more laughter, more memories, and more love.
-    You mean more to me than words can say. 💖
-  </p>
+  <p>Fetty, may this Christmas wrap you in peace, light, and endless smiles. You make my world warmer every single day.</p>
+  <p>As the year ends, I wish us more laughter, more memories, and more love. You mean more to me than words can say. 💖</p>
   <div class="signature">Forever yours,<br>Julius</div>
 </div>
 
-<footer>✨ Opened with love — Merry Christmas & Happy New Year ✨</footer>
-
-  </div>  <!-- Optional background music (replace src with your file if you want) -->  <audio id="bgMusic" loop>
-    <!-- <source src="christmas.mp3" type="audio/mpeg"> -->
-  </audio>  <script>
-    /* Typing effect */
-    const text = "This Christmas, I want you to feel how deeply special you are to me. Your smile shines brighter than every Christmas light.";
+  </div>  <script>
+    // Typing effect
+    const text = "My love, something special is loading just for you… Please wait a little. ❤️";
     let i = 0;
-    const speed = 35;
     function typeWriter() {
       if (i < text.length) {
         document.getElementById('typing').innerHTML += text.charAt(i);
         i++;
-        setTimeout(typeWriter, speed);
+        setTimeout(typeWriter, 40);
       }
     }
     typeWriter();
 
-    function showMessage() {
-      document.getElementById('secret').style.display = 'block';
-    }
+    // Countdown to 25 Dec 2025 00:00
+    const openBtn = document.getElementById('openBtn');
+    const countdown = document.getElementById('countdown');
+    const loader = document.getElementById('loader');
+    const targetDate = new Date('2025-12-25T00:00:00').getTime();
 
-    function share() {
-      if (navigator.share) {
-        navigator.share({ title: 'Merry Christmas ❤️', text: 'A special Christmas message for you 💖' });
-      } else {
-        alert('Copy the page link and share it with love ❤️');
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if(diff <= 0){
+        clearInterval(interval);
+        openBtn.disabled = false;
+        openBtn.innerText = '💖 Open My Christmas Message';
+        countdown.innerHTML = '🎄 It is time, my love… Merry Christmas ❤️';
+        loader.style.display = 'none';
+        return;
       }
-    }
 
-    /* Floating hearts */
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff / (1000*60*60)) % 24);
+      const minutes = Math.floor((diff / (1000*60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      countdown.innerHTML = `⏳ Waiting with love… ${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+
+    // Show hidden message
+    openBtn.addEventListener('click', () => {
+      document.getElementById('secret').style.display = 'block';
+    });
+
+    // Floating hearts
     setInterval(() => {
       const heart = document.createElement('div');
       heart.className = 'floating-heart';
@@ -195,9 +125,9 @@ footer { margin-top: 14px; font-size: 0.75rem; opacity: 0.8; }
       heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
       document.body.appendChild(heart);
       setTimeout(() => heart.remove(), 6500);
-    }, 420);
+    }, 450);
 
-    /* Snow generator */
+    // Snow
     setInterval(() => {
       const snow = document.createElement('div');
       snow.className = 'snowflake';
@@ -207,15 +137,6 @@ footer { margin-top: 14px; font-size: 0.75rem; opacity: 0.8; }
       snow.style.animationDuration = Math.random() * 5 + 5 + 's';
       document.body.appendChild(snow);
       setTimeout(() => snow.remove(), 11000);
-    }, 300);
-
-    /* Music toggle */
-    let playing = false;
-    function toggleMusic() {
-      const music = document.getElementById('bgMusic');
-      if (!music.src) { alert('Add a Christmas music file to enable sound 🎶'); return; }
-      if (playing) { music.pause(); } else { music.play(); }
-      playing = !playing;
-    }
+    }, 320);
   </script></body>
 </html>
