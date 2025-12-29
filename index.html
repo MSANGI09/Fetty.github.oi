@@ -1,142 +1,216 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Merry Christmas Fetty ❤️</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { min-height: 100vh; background: radial-gradient(circle at top, #1a2a3a, #0b1320 60%); display: flex; justify-content: center; align-items: center; overflow: hidden; color: #fff; }.container { position: relative; text-align: center; background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: 42px 32px 36px; border-radius: 28px; box-shadow: 0 30px 60px rgba(0,0,0,0.45); max-width: 440px; animation: fadeIn 1.8s ease; border: 1px solid rgba(255,255,255,0.25); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2026, Fetty ❤️</title>
 
-.badge { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: linear-gradient(45deg, #ff416c, #ff4b2b); padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; box-shadow: 0 10px 20px rgba(0,0,0,0.35); }
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
 
-h1 { font-size: 2.3rem; margin-bottom: 8px; color: #ffeb3b; text-shadow: 0 6px 18px rgba(0,0,0,0.35); }
-h2 { font-size: 1.35rem; margin-bottom: 18px; color: #ffb6c1; }
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Georgia,serif;
+background:linear-gradient(135deg,#1a0033,#330033,#1a0033);
+min-height:100vh;overflow-x:hidden
+}
+.container-main{position:relative;z-index:10;padding:20px}
+.glow-header{
+font-size:3rem;text-align:center;color:#fff;font-weight:bold;
+text-shadow:0 0 20px #ff69b4,0 0 40px #ff1493;
+animation:glow 2s infinite;margin:30px 0
+}
+@keyframes glow{50%{text-shadow:0 0 30px #ff69b4,0 0 60px #ff1493}}
 
-.typing { min-height: 64px; font-size: 1.05rem; line-height: 1.7; margin-bottom: 22px; }
-.heart { font-size: 2.6rem; margin: 6px 0 14px; animation: pulse 1.5s infinite; filter: drop-shadow(0 8px 18px rgba(255,0,64,0.5)); }
+.photo-container{
+position:relative;width:220px;height:220px;margin:30px auto
+}
+.heart-glow{
+position:absolute;inset:0;border-radius:50%;
+background:radial-gradient(circle,rgba(255,105,180,.6),transparent);
+animation:pulse 2s infinite
+}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.4}}
 
-.actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-button { padding: 12px 22px; border: none; border-radius: 30px; background: linear-gradient(45deg, #ff416c, #ff4b2b); color: white; font-size: 0.95rem; cursor: pointer; box-shadow: 0 12px 24px rgba(0,0,0,0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.photo-circle{
+position:relative;width:200px;height:200px;margin:auto;
+border-radius:50%;border:5px solid #fff;overflow:hidden;
+box-shadow:0 0 30px rgba(255,105,180,.8)
+}
+.photo-circle img{
+width:100%;height:100%;object-fit:cover
+}
 
-.hidden { display: none; margin-top: 18px; animation: fadeIn 1.2s ease; }
-.signature { margin-top: 10px; font-weight: 600; opacity: 0.95; }
+.romantic-text{
+max-width:800px;margin:40px auto;padding:30px;
+background:rgba(255,255,255,.1);
+border-radius:20px;color:#fff;text-align:center;
+font-size:1.2rem
+}
 
-/* Floating hearts */
-.floating-heart { position: absolute; bottom: -40px; font-size: 18px; color: #ff3b6b; animation: floatUp 6s linear infinite; opacity: 0.85; filter: drop-shadow(0 6px 12px rgba(255,0,64,0.45)); }
+.countdown-section{
+max-width:600px;margin:50px auto;padding:30px;
+background:rgba(255,255,255,.15);
+border-radius:20px;text-align:center
+}
+.countdown-timer{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.time-box{background:rgba(255,255,255,.2);padding:20px;border-radius:15px;min-width:80px}
+.time-number{font-size:2.5rem;color:#fff;font-weight:bold}
+.time-label{color:#ffb6c1;font-size:.9rem}
 
-/* Snowflakes */
-.snowflake { position: fixed; top: -10px; color: #fff; user-select: none; pointer-events: none; animation: fall linear infinite; opacity: 0.9; }
+.unlock-btn{
+background:linear-gradient(135deg,#ff69b4,#ff1493);
+border:none;padding:15px 40px;font-size:1.2rem;
+color:#fff;border-radius:50px;margin:30px auto;
+display:flex;align-items:center;gap:10px;cursor:pointer
+}
+.unlock-btn:disabled{opacity:.5;cursor:not-allowed}
 
-/* Loader dots */
-.dot { width: 8px; height: 8px; background: #ff4b6e; border-radius: 50%; animation: blink 1.4s infinite both; }
-.dot:nth-child(2){ animation-delay: .2s; }
-.dot:nth-child(3){ animation-delay: .4s; }
+.hidden-message{
+display:none;margin-top:30px;padding:30px;
+background:rgba(255,255,255,.2);
+border-radius:15px;color:#fff;font-size:1.3rem
+}
 
-@keyframes blink { 0% { opacity: .2; } 20% { opacity: 1; } 100% { opacity: .2; } }
-@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
-@keyframes floatUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-115vh); opacity: 0; } }
-@keyframes fall { to { transform: translateY(110vh); } }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.year-transition{
+position:fixed;inset:0;background:rgba(0,0,0,.95);
+display:none;align-items:center;justify-content:center;
+flex-direction:column;z-index:9999
+}
+.year-display{font-size:6rem;color:#fff}
+.transition-message{font-size:1.5rem;color:#ffb6c1}
 
-.photo-wrapper { position: relative; margin-bottom: 14px; display: flex; justify-content: center; }
-.photo-wrapper .glow { position: absolute; width: 160px; height: 160px; background: radial-gradient(circle, rgba(255,80,120,0.6), transparent 70%); border-radius: 50%; filter: blur(12px); animation: pulse 2.5s infinite; }
-
-  </style>
+.snowflake,.floating-heart{position:fixed;z-index:1}
+@keyframes fall{to{transform:translateY(110vh)}}
+@keyframes float{to{transform:translateY(-110vh)}}
+</style>
 </head>
-<body>  <div class="container">
-    <div class="badge">🎁 Christmas Surprise</div><div class="photo-wrapper">
-  <div class="glow"></div>
-  <img src="Fetty.jpg" alt="Fetty" style="width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,0.6);" />
+
+<body>
+
+<div class="year-transition" id="yearTransition">
+<div class="year-display" id="yearDisplay">2025</div>
+<div class="transition-message">Preparing your special gift…</div>
 </div>
 
-<h1>🎄 Merry Christmas 🎄</h1>
-<h2>My Love Fetty ❤️</h2>
+<div class="container-main">
+<h1 class="glow-header">🎉 Happy New Year 2026, My Love Fetty ❤️</h1>
 
-<div id="typing" class="typing"></div>
-<div class="heart">❤️❤️❤️</div>
-
-<div class="actions">
-  <button id="openBtn" disabled>⏳ Please Wait My Love</button>
+<div class="photo-container">
+<div class="heart-glow"></div>
+<div class="photo-circle">
+<img src="Fetty.jpg" alt="My Love Fetty"
+onerror="this.style.display='none';this.parentElement.innerHTML='💖'">
+</div>
 </div>
 
-<div id="countdown" style="margin-top:14px;font-size:0.95rem;opacity:0.9;"></div>
-<div id="loader" style="margin-top:14px;display:flex;justify-content:center;gap:6px;">
-  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+<div class="romantic-text">
+My dearest Fetty, stepping into 2026 with you is my greatest blessing.
+Every smile of yours lights my world. I love you endlessly ❤️✨
 </div>
 
-<div id="secret" class="hidden">
-  <p>Fetty, may this Christmas wrap you in peace, light, and endless smiles. You make my world warmer every single day.</p>
-  <p>As the year ends, I wish us more laughter, more memories, and more love. You mean more to me than words can say. 💖</p>
-  <div class="signature">Forever yours,<br>Julius</div>
+<div class="countdown-section">
+<h2 class="text-white text-2xl mb-4">Countdown to New Year 2026</h2>
+
+<div class="countdown-timer">
+<div class="time-box"><div class="time-number" id="days">00</div><div class="time-label">Days</div></div>
+<div class="time-box"><div class="time-number" id="hours">00</div><div class="time-label">Hours</div></div>
+<div class="time-box"><div class="time-number" id="minutes">00</div><div class="time-label">Minutes</div></div>
+<div class="time-box"><div class="time-number" id="seconds">00</div><div class="time-label">Seconds</div></div>
 </div>
 
-  </div>  <script>
-    // Typing effect
-    const text = "My love, something special is loading just for you… Please wait a little. ❤️";
-    let i = 0;
-    function typeWriter() {
-      if (i < text.length) {
-        document.getElementById('typing').innerHTML += text.charAt(i);
-        i++;
-        setTimeout(typeWriter, 40);
-      }
-    }
-    typeWriter();
+<button class="unlock-btn" id="unlockBtn" disabled>
+🎁 Open 
+</button>
 
-    // Countdown to 25 Dec 2025 00:00
-    const openBtn = document.getElementById('openBtn');
-    const countdown = document.getElementById('countdown');
-    const loader = document.getElementById('loader');
-    const targetDate = new Date('2025-12-25T00:00:00').getTime();
+<div class="hidden-message" id="hiddenMessage">
+<strong>My Beloved Fetty ❤️</strong><br><br>
+You are my forever, my always, my heartbeat.
+2026 is OUR year  full of love, laughter, and dreams coming true.
+Happy New Year my queen 👑✨<br><br>
+Forever yours,<br>
+<strong>❤️</strong>
+</div>
+</div>
+</div>
 
-    const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const diff = targetDate - now;
+<script>
+// 🎯 EXACT New Year Moment
+const targetDate = new Date("2026-01-01T14:39:00").getTime();
 
-      if(diff <= 0){
-        clearInterval(interval);
-        openBtn.disabled = false;
-        openBtn.innerText = '💖 Open My Christmas Message';
-        countdown.innerHTML = '🎄 It is time, my love… Merry Christmas ❤️';
-        loader.style.display = 'none';
-        return;
-      }
+const unlockBtn = document.getElementById("unlockBtn");
+const hiddenMessage = document.getElementById("hiddenMessage");
+const yearTransition = document.getElementById("yearTransition");
+const yearDisplay = document.getElementById("yearDisplay");
 
-      const days = Math.floor(diff / (1000*60*60*24));
-      const hours = Math.floor((diff / (1000*60*60)) % 24);
-      const minutes = Math.floor((diff / (1000*60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
+let done = false;
 
-      countdown.innerHTML = `⏳ Waiting with love… ${days}d ${hours}h ${minutes}m ${seconds}s`;
-    }, 1000);
+function updateCountdown(){
+const now = Date.now();
+const diff = targetDate - now;
 
-    // Show hidden message
-    openBtn.addEventListener('click', () => {
-      document.getElementById('secret').style.display = 'block';
-    });
+if(diff <= 0){
+["days","hours","minutes","seconds"].forEach(id=>{
+document.getElementById(id).textContent="00";
+});
 
-    // Floating hearts
-    setInterval(() => {
-      const heart = document.createElement('div');
-      heart.className = 'floating-heart';
-      heart.innerHTML = '❤️';
-      heart.style.left = Math.random() * 100 + 'vw';
-      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
-      document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 6500);
-    }, 450);
+if(!done){
+done=true;
+yearTransition.style.display="flex";
+yearDisplay.textContent="2026";
 
-    // Snow
-    setInterval(() => {
-      const snow = document.createElement('div');
-      snow.className = 'snowflake';
-      snow.innerHTML = '❄';
-      snow.style.left = Math.random() * 100 + 'vw';
-      snow.style.fontSize = Math.random() * 10 + 10 + 'px';
-      snow.style.animationDuration = Math.random() * 5 + 5 + 's';
-      document.body.appendChild(snow);
-      setTimeout(() => snow.remove(), 11000);
-    }, 320);
-  </script></body>
+setTimeout(()=>{
+yearTransition.style.display="none";
+unlockBtn.disabled=false;
+},3000);
+}
+return;
+}
+
+const d=Math.floor(diff/86400000);
+const h=Math.floor((diff%86400000)/3600000);
+const m=Math.floor((diff%3600000)/60000);
+const s=Math.floor((diff%60000)/1000);
+
+days.textContent=String(d).padStart(2,"0");
+hours.textContent=String(h).padStart(2,"0");
+minutes.textContent=String(m).padStart(2,"0");
+seconds.textContent=String(s).padStart(2,"0");
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+unlockBtn.onclick=()=>{
+hiddenMessage.style.display="block";
+unlockBtn.style.display="none";
+};
+
+// ❄ Snow
+setInterval(()=>{
+const s=document.createElement("div");
+s.className="snowflake";
+s.textContent="❄";
+s.style.left=Math.random()*100+"%";
+s.style.top="-20px";
+s.style.animation=`fall ${5+Math.random()*5}s linear`;
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),10000);
+},400);
+
+// ❤️ Hearts
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="floating-heart";
+h.textContent="❤️";
+h.style.left=Math.random()*100+"%";
+h.style.bottom="-30px";
+h.style.animation=`float ${4+Math.random()*4}s linear`;
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},900);
+</script>
+
+</body>
 </html>
